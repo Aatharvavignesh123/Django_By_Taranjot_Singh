@@ -34,8 +34,12 @@ def home(request):
         </div>   
         
         '''
+    name = "vignesh"    
     # return HttpResponse("<h1>Hello World !<h1>")
-    return HttpResponse(html)
+    # return HttpResponse(html)
+    # return render(request,"posts/home.html",{"name":"vignesh"})
+    # return render(request,"posts/home.html",{"name":name,'list':['carrot']})
+    return render(request,"posts/home.html",{"posts":posts,'username':'vignesh'})
     
 def post(request,id):
     is_valid = False
@@ -45,14 +49,15 @@ def post(request,id):
             is_valid=True
             break
     if is_valid:
-        html = f"""
-            <h1>{post_dict['title']} </h1>
-            <p>{post_dict['content']} </p>
-        """
+        # html = f"""
+        #     <h1>{post_dict['title']} </h1>
+        #     <p>{post_dict['content']} </p>
+        # """
 
         print(type(id))
         # return HttpResponse(id)
-        return HttpResponse(html)
+        # return HttpResponse(html)
+        return render(request,"posts/post.html",{"post_dict":post_dict})
     else :
         return HttpResponseNotFound("Post Not Available 👨‍🦰")
 
