@@ -1,3 +1,62 @@
 from django.shortcuts import render
-
+from django.http import HttpResponse,HttpResponseNotFound,HttpResponseRedirect
 # Create your views here.
+from django.urls import reverse 
+posts=[
+    {
+      "id":1,
+      "title":'let\'s explore python',
+      "content": 'Python is Interperted, High level,general purpose programming language',
+        
+    },
+    {
+            "id":2,
+            "title":'let\'s explore Javascript',
+            "content": 'Javascript is Interperted as web development, High level,general purpose programming language',
+              
+    },
+    {
+                "id":3,
+                "title":'Django is best web framework',
+                "content": 'Django is used by almost all big tech companies such as facebook, google, youtube, spotify, instagram',
+    },
+]
+
+# def helloWorld(request):
+def home(request):
+    html = ""
+    for post in posts:
+        html += f'''
+        <div>
+         <a href="/post/{post['id']}/">
+          <h1>{post['id']} - {post['title']} </h1></a>
+          <p>{post['content']}</p>
+        </div>   
+        
+        '''
+    # return HttpResponse("<h1>Hello World !<h1>")
+    return HttpResponse(html)
+    
+def post(request,id):
+    is_valid = False
+    for post in posts:
+        if post['id'] == id:
+            post_dict = post
+            is_valid=True
+            break
+    if is_valid:
+        html = f"""
+            <h1>{post_dict['title']} </h1>
+            <p>{post_dict['content']} </p>
+        """
+
+        print(type(id))
+        # return HttpResponse(id)
+        return HttpResponse(html)
+    else :
+        return HttpResponseNotFound("Post Not Available 👨‍🦰")
+
+def google(request,id):
+    url = reverse("post",args=[id]) 
+    # return HttpResponseRedirect(f"/post/{id}/")
+    return HttpResponseRedirect(url)
