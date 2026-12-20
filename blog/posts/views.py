@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.http import HttpResponse,HttpResponseNotFound,HttpResponseRedirect
+from django.http import HttpResponse,HttpResponseNotFound,HttpResponseRedirect,Http404
 # Create your views here.
 from django.urls import reverse 
 posts=[
@@ -22,6 +22,7 @@ posts=[
     },
 ]
 
+
 # def helloWorld(request):
 def home(request):
     html = ""
@@ -39,7 +40,8 @@ def home(request):
     # return HttpResponse(html)
     # return render(request,"posts/home.html",{"name":"vignesh"})
     # return render(request,"posts/home.html",{"name":name,'list':['carrot']})
-    return render(request,"posts/home.html",{"posts":posts,'username':'vignesh'})
+    # return render(request,"posts/index.html",{"posts":posts,'username':'vignesh'})
+    return render(request,"posts/index.html",{"posts":posts})
     
 def post(request,id):
     is_valid = False
@@ -59,9 +61,13 @@ def post(request,id):
         # return HttpResponse(html)
         return render(request,"posts/post.html",{"post_dict":post_dict})
     else :
-        return HttpResponseNotFound("Post Not Available 👨‍🦰")
+        # return HttpResponseNotFound("Post Not Available 👨‍🦰")
+        raise Http404()
 
-def google(request,id):
-    url = reverse("post",args=[id]) 
-    # return HttpResponseRedirect(f"/post/{id}/")
-    return HttpResponseRedirect(url)
+# def google(request,id):
+#     url = reverse("post",args=[id]) 
+#     # return HttpResponseRedirect(f"/post/{id}/")
+#     return HttpResponseRedirect(url)
+
+def global1(request):
+    return render(request,"global.html")

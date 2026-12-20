@@ -1,14 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Home Page</title>
-</head>
-<body>
-   <h1> {{username|capfirst|truncatechars:4}}</h1>
-    {% if posts %}
-       <h1>All Available Posts</h1>
+{% extends "base.html" %}
+{% load static %}
+{% comment %} {% block css %}
+   <link rel="stylesheet" href="{% static 'posts/home.css' %}">
+{% endblock css %} {% endcomment %}
+  {% block body %}
+  <h1> {{username|capfirst|truncatechars:4}}</h1>
+  {% if posts %}
+  <h1>All Available Posts</h1>
     {% for post in posts %}
         {% if forloop.first %}
             <h1>first loop</h1>
@@ -25,5 +23,5 @@
     {% else %}
         <h1> No posts available</h1>
     {% endif %}
-</body>
-</html>
+
+  {% endblock body %}
