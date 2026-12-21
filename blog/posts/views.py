@@ -2,64 +2,71 @@ from django.shortcuts import render
 from django.http import HttpResponse,HttpResponseNotFound,HttpResponseRedirect,Http404
 # Create your views here.
 from django.urls import reverse 
-posts=[
-    {
-      "id":1,
-      "title":'let\'s explore python',
-      "content": 'Python is Interperted, High level,general purpose programming language',
+from .models import Post
+from django.shortcuts import get_object_or_404
+# posts=[
+#     {
+#       "id":1,
+#       "title":'let\'s explore python',
+#       "content": 'Python is Interperted, High level,general purpose programming language',
         
-    },
-    {
-            "id":2,
-            "title":'let\'s explore Javascript',
-            "content": 'Javascript is Interperted as web development, High level,general purpose programming language',
+#     },
+#     {
+#             "id":2,
+#             "title":'let\'s explore Javascript',
+#             "content": 'Javascript is Interperted as web development, High level,general purpose programming language',
               
-    },
-    {
-                "id":3,
-                "title":'Django is best web framework',
-                "content": 'Django is used by almost all big tech companies such as facebook, google, youtube, spotify, instagram',
-    },
-]
+#     },
+#     {
+#                 "id":3,
+#                 "title":'Django is best web framework',
+#                 "content": 'Django is used by almost all big tech companies such as facebook, google, youtube, spotify, instagram',
+#     },
+# ]
 
 
 # def helloWorld(request):
 def home(request):
-    html = ""
-    for post in posts:
-        html += f'''
-        <div>
-         <a href="/post/{post['id']}/">
-          <h1>{post['id']} - {post['title']} </h1></a>
-          <p>{post['content']}</p>
-        </div>   
+    all_posts = Post.objects.all()
+    # html = ""
+    # for post in posts:
+    #     html += f'''
+    #     <div>
+    #      <a href="/post/{post['id']}/">
+    #       <h1>{post['id']} - {post['title']} </h1></a>
+    #       <p>{post['content']}</p>
+    #     </div>   
         
-        '''
-    name = "vignesh"    
+    #     '''
+    # name = "vignesh"    
     # return HttpResponse("<h1>Hello World !<h1>")
     # return HttpResponse(html)
     # return render(request,"posts/home.html",{"name":"vignesh"})
     # return render(request,"posts/home.html",{"name":name,'list':['carrot']})
     # return render(request,"posts/index.html",{"posts":posts,'username':'vignesh'})
-    return render(request,"posts/index.html",{"posts":posts})
+    return render(request,"posts/index.html",{"posts":all_posts})
     
 def post(request,id):
-    is_valid = False
-    for post in posts:
-        if post['id'] == id:
-            post_dict = post
-            is_valid=True
-            break
-    if is_valid:
+    # posts = Post.objects.get(id=id)
+    posts = get_object_or_404(Post,id=id)
+     
+    # is_valid = False
+    # for post in posts:
+    #     if post['id'] == id:
+    #         post_dict = post
+    #         is_valid=True
+    #         break
+    if posts:
+    # if is_valid:
         # html = f"""
         #     <h1>{post_dict['title']} </h1>
         #     <p>{post_dict['content']} </p>
         # """
 
-        print(type(id))
+        # print(type(id))
         # return HttpResponse(id)
         # return HttpResponse(html)
-        return render(request,"posts/post.html",{"post_dict":post_dict})
+        return render(request,"posts/post.html",{"post_dict":posts})
     else :
         # return HttpResponseNotFound("Post Not Available 👨‍🦰")
         raise Http404()
