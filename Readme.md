@@ -110,7 +110,7 @@ https://docs.djangoproject.com/en/6.0/ref/models/querysets/
 
 https://docs.djangoproject.com/en/6.0/topics/migrations/
 
-
+https://docs.djangoproject.com/en/6.0/ref/contrib/admin/
 
 
 

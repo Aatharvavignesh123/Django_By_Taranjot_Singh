@@ -24,3 +24,5 @@ urlpatterns = [
     # path('<int:id>/',views.google),
     path('global/',views.global1,name='global')
 ]
+admin.site.site_header="My Blog"
+admin.site.index_title="My Blog"
