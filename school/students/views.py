@@ -4,6 +4,7 @@ from django.http import HttpResponse
 
 def set(request):
     response = render(request,"students/home.html")
+    print("Set view is called")
     # response = HttpResponse("Set")
     response.set_cookie("theme","dark",max_age=5)
     response.set_cookie("name","vicky")
