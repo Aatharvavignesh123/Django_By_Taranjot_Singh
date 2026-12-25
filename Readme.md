@@ -112,12 +112,21 @@ https://docs.djangoproject.com/en/6.0/topics/migrations/
 
 https://docs.djangoproject.com/en/6.0/ref/contrib/admin/
 
+https://docs.djangoproject.com/en/6.0/topics/forms/
 
+https://docs.djangoproject.com/en/6.0/ref/forms/fields/
 
+https://docs.djangoproject.com/en/6.0/ref/forms/widgets/#built-in-widgets
 
+https://docs.djangoproject.com/en/6.0/topics/forms/modelforms/
 
+https://docs.djangoproject.com/en/6.0/ref/request-response/#django.http.HttpRequest.COOKIES
 
+https://docs.djangoproject.com/en/6.0/ref/request-response/#django.http.HttpResponse.set_cookie
 
+https://docs.djangoproject.com/en/6.0/ref/request-response/#django.http.HttpResponse.delete_cookie
+
+https://docs.djangoproject.com/en/6.0/ref/request-response/#django.http.HttpResponse.flush
 
 
 
