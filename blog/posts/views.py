@@ -27,7 +27,11 @@ from django.shortcuts import get_object_or_404
 
 # def helloWorld(request):
 def home(request):
-    all_posts = Post.objects.all()
+    if not request.user.is_authenticated:
+       return HttpResponseRedirect("/accounts/login")  
+    else:
+        all_posts = Post.objects.all()
+        return render(request,"posts/index.html",{"posts":all_posts})
     # html = ""
     # for post in posts:
     #     html += f'''
@@ -44,7 +48,6 @@ def home(request):
     # return render(request,"posts/home.html",{"name":"vignesh"})
     # return render(request,"posts/home.html",{"name":name,'list':['carrot']})
     # return render(request,"posts/index.html",{"posts":posts,'username':'vignesh'})
-    return render(request,"posts/index.html",{"posts":all_posts})
     
 def post(request,id):
     # posts = Post.objects.get(id=id)

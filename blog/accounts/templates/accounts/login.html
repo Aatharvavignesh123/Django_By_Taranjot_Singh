@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container">
+    <form action="" method="POST">
+        {% csrf_token %}
+        {% for field in form %}
+        <label class="form-label" id="{{field.id_for_label}}">{{field.label}}</label>
+        {{field}}
+        {{field.errors}}
+        {% endfor %}
+        <button type="submit" class="p-2 mb-2 bg-primary fg-contrast-primary text-light rounded">Login</button>
+    </form>
+</div>
+{% endblock body %}
