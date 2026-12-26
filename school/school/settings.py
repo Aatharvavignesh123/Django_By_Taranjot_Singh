@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'students',
     'teachers',
+    'sessiontut',
 ]
 
 MIDDLEWARE = [
@@ -49,7 +50,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'students.middleware.CustomFunctionMiddleware'
+    # 'students.middleware.CustomFunctionMiddleware',
+    # 'students.middleware.CustomClassMiddleware',
 ]
 
 ROOT_URLCONF = 'school.urls'
@@ -128,3 +130,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# SESSION_COOKIE_AGE = 300
+SESSION_COOKIE_NAME = 'cdd-id'
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
