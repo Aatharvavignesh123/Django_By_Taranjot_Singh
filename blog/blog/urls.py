@@ -22,7 +22,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('post/',include('posts.urls')),
     # path('<int:id>/',views.google),
-    path('global/',views.global1,name='global')
+    path('global/',views.global1,name='global'),
+    path('accounts/',include('accounts.urls')),
 ]
 admin.site.site_header="My Blog"
 admin.site.index_title="My Blog"
