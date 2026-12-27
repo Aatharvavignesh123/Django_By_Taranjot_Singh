@@ -23,10 +23,12 @@
             </div>
             <h2>Comments</h2>
             <form method='POST'>
-                <textarea name="" class="form-control" id=""></textarea>
+                {% csrf_token %}
+                {{form}}
+                {% comment %} <textarea name="" class="form-control" id=""></textarea> {% endcomment %}
                 <button type='submit' class='btn btn-primary'>Comment</button>
             </form>
-            <h2 class='bg-danger'>Login To Comment</h2>
+            {% comment %} <h2 class='bg-danger'> Comment</h2> {% endcomment %}
           
             <div class="card m-2">
               

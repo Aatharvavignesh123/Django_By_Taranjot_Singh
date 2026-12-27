@@ -5,6 +5,7 @@ from django.urls import reverse
 from .models import Post
 from django.shortcuts import get_object_or_404
 from django.core.paginator import Paginator 
+from .forms import CommentForm
 # posts=[
 #     {
 #       "id":1,
@@ -32,7 +33,8 @@ def home(request):
        return HttpResponseRedirect("/accounts/login")  
     else:
         all_posts = Post.objects.all().order_by('-id')
-        paginator = Paginator(all_posts,4,orphans=2,allow_empty_first_page=TRUE)
+        paginator = Paginator(all_posts,4,allow_empty_first_page=True)
+        # paginator = Paginator(all_posts,4,orphans=2,allow_empty_first_page=True)
         page_number = request.GET.get('p',1)
         page_obj = paginator.get_page(page_number)
         return render(request,"posts/index.html",{"posts":page_obj})
@@ -55,7 +57,17 @@ def home(request):
     
 def post(request,id):
     # posts = Post.objects.get(id=id)
-    posts = get_object_or_404(Post,id=id)
+    post = get_object_or_404(Post,id=id)
+    if request.method=="POST":
+        form = CommentForm(request.POST)
+        if form.is_valid():
+           comment= form.save(commit=False)
+           comment.post=post
+           comment.save()
+           posturl=reverse('post',args=[id])
+           return HttpResponseRedirect(posturl)
+    
+    
      
     # is_valid = False
     # for post in posts:
@@ -63,7 +75,7 @@ def post(request,id):
     #         post_dict = post
     #         is_valid=True
     #         break
-    if posts:
+    if post:
     # if is_valid:
         # html = f"""
         #     <h1>{post_dict['title']} </h1>
@@ -73,7 +85,8 @@ def post(request,id):
         # print(type(id))
         # return HttpResponse(id)
         # return HttpResponse(html)
-        return render(request,"posts/post.html",{"post_dict":posts})
+        form = CommentForm()
+        return render(request,"posts/post.html",{"post_dict":post,"form":form})
     else :
         # return HttpResponseNotFound("Post Not Available 👨‍🦰")
         raise Http404()
