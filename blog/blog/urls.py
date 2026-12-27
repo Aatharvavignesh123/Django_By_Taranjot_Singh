@@ -24,6 +24,7 @@ urlpatterns = [
     # path('<int:id>/',views.google),
     path('global/',views.global1,name='global'),
     path('accounts/',include('accounts.urls')),
+    path('users/',include('django.contrib.auth.urls')),
 ]
 admin.site.site_header="My Blog"
 admin.site.index_title="My Blog"
