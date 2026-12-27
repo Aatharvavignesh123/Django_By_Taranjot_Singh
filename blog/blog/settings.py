@@ -40,7 +40,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'posts',
     'accounts',
-    'registration',
 ]
 
 MIDDLEWARE = [
@@ -130,3 +129,7 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Built in auth views settings 
+LOGIN_REDIRECT_URL = '/post/home'
+LOGOUT_REDIRECT_URL = '/accounts/login'
