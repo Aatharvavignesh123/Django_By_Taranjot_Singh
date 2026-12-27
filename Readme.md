@@ -122,3 +122,6 @@ https://docs.djangoproject.com/en/6.0/ref/request-response/#django.http.HttpResp
 
 https://docs.djangoproject.com/en/6.0/topics/http/sessions/
 
+https://docs.djangoproject.com/en/6.0/topics/auth/
+
+https://docs.djangoproject.com/en/6.0/topics/auth/default/
