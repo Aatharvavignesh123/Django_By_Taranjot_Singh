@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.http import HttpResponse,HttpResponseNotFound,HttpResponseRedirect,Http404
 # Create your views here.
 from django.urls import reverse 
-from .models import Post
+from .models import Post,Tag
 from django.shortcuts import get_object_or_404
 from django.core.paginator import Paginator 
 from .forms import CommentForm
@@ -63,6 +63,7 @@ def post(request,id):
         if form.is_valid():
            comment= form.save(commit=False)
            comment.post=post
+           comment.user = request.user  
            comment.save()
            posturl=reverse('post',args=[id])
            return HttpResponseRedirect(posturl)
@@ -86,7 +87,7 @@ def post(request,id):
         # return HttpResponse(id)
         # return HttpResponse(html)
         form = CommentForm()
-        return render(request,"posts/post.html",{"post_dict":post,"form":form})
+        return render(request,"posts/post.html",{"post_dict":post,"form":form,"comments":post.comment_set.all()})
     else :
         # return HttpResponseNotFound("Post Not Available 👨‍🦰")
         raise Http404()
@@ -98,3 +99,7 @@ def post(request,id):
 
 def global1(request):
     return render(request,"global.html")
+
+def Tags(request,id):
+    tag = Tag.objects.get(id=id) 
+    return render(request,"posts/tags.html",{'tags':tag.post_set.all()})
