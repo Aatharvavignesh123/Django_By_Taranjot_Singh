@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+ <h1>Search Results</h1>
+ <div class="row">
+     {% for post in posts %}
+        {% include "posts/includes/postcard.html" %}
+      {% empty %}
+         <h2>No posts Related to query!</h2>
+         <ul>
+            <li>Check your query words</li>
+            <li>Use other words</li>
+            <li>Contact Using Contact Form </li>
+         </ul>     
+        {% endfor %}
+ </div>
+{% endblock body %}

@@ -8,5 +8,6 @@ urlpatterns = [
     #  path('<id>',views.post), no path convertors
      path('<int:id>/',views.post,name='post'), # int path convertor 
      path('tags/<int:id>',views.Tags,name='tag'),
+     path('search/',views.search,name="search"),
 ]
 

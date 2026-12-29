@@ -103,3 +103,9 @@ def global1(request):
 def Tags(request,id):
     tag = Tag.objects.get(id=id) 
     return render(request,"posts/tags.html",{'tags':tag.post_set.all()})
+
+def search(request):
+    query = request.GET.get('query',None)
+    posts = Post.objects.filter(post_title__icontains=query)
+    print(posts)
+    return render(request,"posts/search.html",{'posts':posts})
