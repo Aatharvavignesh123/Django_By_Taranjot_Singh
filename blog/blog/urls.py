@@ -19,11 +19,12 @@ from django.urls import path, include
 from posts import views 
 from django.conf.urls.static import static 
 from django.conf import settings 
-
+from posts.views import home
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('post/',include('posts.urls')),
+    path('',include('posts.urls')),
     # path('<int:id>/',views.google),
+    # path("",home),
     path('global/',views.global1,name='global'),
     path('accounts/',include('accounts.urls')),
     # path('users/',include('django.contrib.auth.urls')),

@@ -131,7 +131,7 @@ MAILERS = {
 }
 
 # Built in auth views settings 
-LOGIN_REDIRECT_URL = '/post/home'
+LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/accounts/login'
 
 # MEDIA SETTINGS 

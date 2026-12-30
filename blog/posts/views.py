@@ -6,6 +6,7 @@ from .models import Post,Tag
 from django.shortcuts import get_object_or_404
 from django.core.paginator import Paginator 
 from .forms import CommentForm
+from django.db.models import Q
 # posts=[
 #     {
 #       "id":1,
@@ -37,7 +38,7 @@ def home(request):
         # paginator = Paginator(all_posts,4,orphans=2,allow_empty_first_page=True)
         page_number = request.GET.get('p',1)
         page_obj = paginator.get_page(page_number)
-        return render(request,"posts/index.html",{"posts":page_obj})
+        return render(request,"posts/index.html",{"posts":page_obj,'total':all_posts.count()})
     # html = ""
     # for post in posts:
     #     html += f'''
@@ -106,6 +107,9 @@ def Tags(request,id):
 
 def search(request):
     query = request.GET.get('query',None)
-    posts = Post.objects.filter(post_title__icontains=query)
+    page_number = request.GET.get('p',1)
+    posts = Post.objects.filter(Q(post_title__icontains=query) | Q(post_content__icontains=query)).order_by('-id')
+    paginator = Paginator(posts,4)
+    page_obj =  paginator.get_page(page_number)    
     print(posts)
-    return render(request,"posts/search.html",{'posts':posts})
+    return render(request,"posts/search.html",{'posts':page_obj,'query':query,'total':posts.count()})
