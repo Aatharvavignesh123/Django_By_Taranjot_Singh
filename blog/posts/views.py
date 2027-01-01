@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404
 from django.core.paginator import Paginator 
 from .forms import CommentForm
 from django.db.models import Q
+from django.views.generic.list import ListView
 # posts=[
 #     {
 #       "id":1,
@@ -56,6 +57,13 @@ def home(request):
     # return render(request,"posts/home.html",{"name":name,'list':['carrot']})
     # return render(request,"posts/index.html",{"posts":posts,'username':'vignesh'})
     
+class HomeView(ListView): 
+     model = Post
+     template_name = "posts/index.html"
+     ordering=['-id']
+     context_object_name='posts'
+     
+     
 def post(request,id):
     # posts = Post.objects.get(id=id)
     post = get_object_or_404(Post,id=id)
