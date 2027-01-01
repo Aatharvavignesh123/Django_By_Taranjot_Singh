@@ -1,17 +1,83 @@
 from django.shortcuts import render
-from django.http import HttpResponse
+from django.http import HttpResponse,HttpResponseRedirect
 from django.views import View
+from .forms import TodoForm
+from django.views.generic.base import TemplateView,RedirectView
+from django.views.generic.list import ListView
+from django.views.generic.detail import DetailView
+from django.views.generic.edit import FormView,CreateView
+
+from .models import Todos
 # Create your views here.
 def home(request):
     return HttpResponse("Hello World")
 
-class HomeView(View):
-    def get(self,request):
-        return render(request,"todo/index.html") 
+# class HomeView(View):
+#     def get(self,request):
+#         todo = Todos.objects.all()
+#         return render(request,"todo/index.html",{'todos':todo}) 
         # return HttpResponse("Hello World From Class Based Views")
 
-class AddView(View):
-    def get(self,request):
-        return render(request,"todo/add.html")
+class HomeView(ListView):
+    model = Todos
+    ordering = ['-id']
+    template_name = 'todo/index.html' # instead of rendering todos/todos_list.html it renders todos/index.html
+    context_object_name = "todos" # changing todos_list to todos
     
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['name'] = "vignesh"
+        return context 
+    # def get_queryset(self): # filters out todo containing S
+    #     return Todos.objects.filter(todo__icontains="S")
     
+def details(request,id):
+    todo = Todos.objects.get(id=id)
+    return render(request,'todo/detail.html',{'todo':todo})  
+    
+# class AddView(View):
+#     def get(self,request):
+#         form = TodoForm()
+#         return render(request,"todo/add.html",{'form':form})
+#     def post(self,request):
+#         form = TodoForm(request.POST)
+#         if form.is_valid():
+#             form.save()
+#             return HttpResponseRedirect('/')
+#         return render('request','todo/add.html',{'form':form})
+        
+  
+# class AddView(FormView):
+#     template_name = 'todo/add.html'
+#     form_class = TodoForm
+#     success_url = '/'
+    
+#     def form_valid(self,form):
+#         print(form.cleaned_data['todo'])
+#         form.save()
+#         return super().form_valid(form)
+     
+class AddView(CreateView):
+    model = Todos
+    fields = '__all__'
+    success_url ='/'
+    template_name = "todo/add.html"
+    
+class AboutView(TemplateView):
+    template_name = "todo/about.html"
+    
+    def get_context_data(self, **kwargs):
+        context= super().get_context_data(**kwargs)
+        print(kwargs)
+        context['CompanyName'] = 'Vignesh'
+        return context
+    
+class RedirectAbout(RedirectView):
+    pattern_name = 'home'
+    query_string = True
+    
+class DetailView(DetailView):
+    model = Todos
+    template_name = "todo/detail.html"
+    context_object_name = "todo"
+  

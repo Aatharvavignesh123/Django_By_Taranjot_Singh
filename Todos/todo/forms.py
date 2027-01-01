@@ -3,6 +3,6 @@ from .models import Todos
 
 class TodoForm(forms.ModelForm):
     class Meta:
-        models = Todos
+        model = Todos
         fields ='__all__'
          
