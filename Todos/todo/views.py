@@ -5,7 +5,7 @@ from .forms import TodoForm
 from django.views.generic.base import TemplateView,RedirectView
 from django.views.generic.list import ListView
 from django.views.generic.detail import DetailView
-from django.views.generic.edit import FormView,CreateView
+from django.views.generic.edit import FormView,CreateView,UpdateView,DeleteView
 
 from .models import Todos
 # Create your views here.
@@ -58,10 +58,20 @@ def details(request,id):
 #         return super().form_valid(form)
      
 class AddView(CreateView):
-    model = Todos
-    fields = '__all__'
+    # model = Todos
+    # fields = '__all__'
+    form_class = TodoForm
     success_url ='/'
-    template_name = "todo/add.html"
+    template_name = "todo/todos_add.html"
+    # template_name_suffix = '_add'
+    
+class UpdateTodoView(UpdateView):
+    model = Todos
+    # fields ='__all__'
+    form_class = TodoForm
+    template_name = "todo/todos_add.html" 
+    # template_name_suffix = "_add"
+    success_url ='/'   
     
 class AboutView(TemplateView):
     template_name = "todo/about.html"
@@ -80,4 +90,7 @@ class DetailView(DetailView):
     model = Todos
     template_name = "todo/detail.html"
     context_object_name = "todo"
-  
+
+class DeleteTodoView(DeleteView):
+    model = Todos
+    success_url = "/"
