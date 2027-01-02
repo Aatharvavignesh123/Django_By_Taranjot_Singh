@@ -8,6 +8,7 @@ from django.core.paginator import Paginator
 from .forms import CommentForm
 from django.db.models import Q
 from django.views.generic.list import ListView
+from django.views.generic.detail import DetailView
 # posts=[
 #     {
 #       "id":1,
@@ -62,6 +63,7 @@ class HomeView(ListView):
      template_name = "posts/index.html"
      ordering=['-id']
      context_object_name='posts'
+     paginate_by = 4
      
      
 def post(request,id):
@@ -100,7 +102,30 @@ def post(request,id):
     else :
         # return HttpResponseNotFound("Post Not Available 👨‍🦰")
         raise Http404()
-
+class PostView(DetailView):
+    model = Post
+    template_name = "posts/post.html"
+    context_object_name = 'post_dict'
+    
+    def get_context_data(self, **kwargs):
+        context= super().get_context_data(**kwargs)
+        context['form'] = CommentForm()
+        print(self.object)
+        context['comments'] = self.object.comment_set.all()
+        return context 
+    
+    def post(self,request,pk):
+        self.object = self.get_object()
+        form = CommentForm(request.POST)
+        if form.is_valid():
+            comment= form.save(commit=False)
+            comment.post=self.object
+            comment.user = request.user  
+            comment.save()
+            posturl=reverse('post',args=[self.object.id])
+            return HttpResponseRedirect(posturl)
+        
+    
 # def google(request,id):
 #     url = reverse("post",args=[id]) 
 #     # return HttpResponseRedirect(f"/post/{id}/")
@@ -121,3 +146,18 @@ def search(request):
     page_obj =  paginator.get_page(page_number)    
     print(posts)
     return render(request,"posts/search.html",{'posts':page_obj,'query':query,'total':posts.count()})
+
+
+class SearchView(ListView):
+    model = Post 
+    template_name = 'posts/search.html'
+    context_object_name = "posts"
+    
+    def get_queryset(self):
+        query = self.request.GET.get('query',None)
+        if query is not None :
+            post_query = Post.objects.filter(Q(post_title__icontains=query) | Q(post_content__icontains=query)).order_by('-id')
+            return post_query     
+        else:
+            return Post.objects.none()
+                     
